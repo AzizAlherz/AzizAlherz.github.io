@@ -4,12 +4,30 @@ All changes to the Alherz Lab website are recorded here in reverse chronological
 
 ---
 
+## 2026-12-12
+
+### New Content
+- **New publication:** Added `_publications/2026-006.md` — "On the Mechanism of Catalytic Chain Transfer Photopolymerization (CCTP²): the Good, the Bad, and the Ugly," *ACS Catalysis*, published online December 5, 2026 (Crossref `published-online`). DOI: https://doi.org/10.1021/acscatal.6c08369. Authors: Bagnall, N. R., Jones, M. H., Kosak, T. M., Donovan, B. R., Alherz, A. W., & Worrell, B. T. (Alherz and Worrell corresponding). Excerpt summarized from the abstract. No volume/pages yet (ASAP). The superscript in "CCTP²" is the Unicode ² character so it renders in page titles and meta tags.
+- **TOC graphic:** `new_items/TOC_cs-2026-08369u_0013.png` (834×453, also copied to `toc_figures/`) → `images/toc/2026-006.png` (520×282), scaled with `sips`.
+
+### Housekeeping
+- Updated `WEBSITE_MASTER.md` (§2, §3.2 table and count, §4 image note, §10 changelog, last-updated date) and `WEBSITE_DASHBOARD.html` (publication count, TOC count, changelog) to 26 publications.
+
+---
+
 ## 2026-11-18
 
 ### New Content
 - **New publication:** Added `_publications/2026-004.md` — "Sparse Binary Matrix Representation-Based CNN for UV/Vis Optical Property Prediction," *Journal of Engineering Research*, November 2026. DOI: https://doi.org/10.1016/j.jer.2026.10.071. Authors: Alhajeri, M. S., & Alherz, A. W. Crossref gives only the issue month (2026-11), so `date: 2026-11-03` is the Crossref record-creation date. No abstract is available from Crossref, so the excerpt is a one-line summary based on the title.
 - **New publication:** Added `_publications/2026-005.md` — "Potential-Dependent Hydricities and Bond Dissociation Free Energies of Metal Surface Hydrides," *ACS Applied Materials & Interfaces*, published online November 12, 2026. DOI: https://doi.org/10.1021/acsami.6c12761. Authors: Alherz, A. W., & Alsunni, Y. A. Excerpt summarized from the abstract. No volume/pages yet (ASAP).
 - **TOC graphics:** `toc_figures/JER_10.1016j.jer.2026.10.071.png` (4587×1883) → `images/toc/2026-004.png` (520×213); `toc_figures/am-2026-12761w_0010.png` (1000×533) → `images/toc/2026-005.png` (520×277). Both scaled to 520 px wide with Lanczos; transparency kept (the CSS adds a white background).
+
+### Fixes
+- **Publication years corrected to the journal-issue year** (checked against Crossref while compiling `docs/CV_info.md`; the site had the online-first year):
+  - `_publications/2018-002.md` (JACS, "Benzimidazoles as Metal-Free and Recyclable Hydrides…", 141(1), 272–280): `date` 2018-01-01 → 2019-01-09; citation year (2018) → (2019).
+  - `_publications/2024-002.md` (ACS Electrochemistry, "Prediction of Potential-Dependent Kinetics… Ti@4N-Gr", 1(3), 328–337): `date` 2024-01-01 → 2025-03-06; citation year (2024) → (2025).
+  - Filenames, `permalink`s and `tocimage` paths left unchanged so existing links keep working. Both papers now sort under their new years on the publications and CV pages.
+  - `WEBSITE_MASTER.md` §3.2 table rows moved to 2019 / 2025 and §10 changelog entry added; `WEBSITE_DASHBOARD.html` changelog updated.
 
 ### Housekeeping
 - Updated `WEBSITE_MASTER.md` (§2, §3.2 table and count, §4 image note, §10 changelog) and `WEBSITE_DASHBOARD.html` (publication count, TOC count, changelog) to 25 publications.
