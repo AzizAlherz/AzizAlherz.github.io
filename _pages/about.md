@@ -2,7 +2,7 @@
 permalink: /
 title: # "Abdulaziz (Aziz) Alherz"
 layout: home
-description: "Aziz Alherz is an Assistant Professor at Kuwait University using DFT, microkinetic modeling, and machine learning to design catalysts and materials for CO2 reduction, energy storage, and clean energy."
+description: "Aziz Alherz is an Assistant Professor at Kuwait University using DFT, molecular dynamics, microkinetic modeling, and machine learning to design catalysts and materials for CO2 reduction, energy storage, and clean energy."
 redirect_from: 
   - /about/
   - /about.html
@@ -15,7 +15,7 @@ redirect_from:
     <div>
       <p class="eyebrow">Department of Chemical Engineering · Kuwait University</p>
       <h1 class="hero__title">Alherz Lab</h1>
-      <p class="hero__lead">We use DFT, microkinetic modeling, and machine learning to design catalysts and materials for CO₂ reduction, energy storage, and clean energy.</p>
+      <p class="hero__lead">We use DFT, molecular dynamics, microkinetic modeling, and machine learning to design catalysts and materials for CO₂ reduction, energy storage, and clean energy.</p>
       <p class="hero__who">Aziz Alherz, Assistant Professor</p>
       <div class="hero__actions">
         <a class="button button--primary" href="{{ base_path }}/publications/">Publications</a>
@@ -82,8 +82,12 @@ redirect_from:
         <dd>We use Density Functional Theory (DFT) to build an atomic-level understanding of surface chemistry, ionic transport, reaction pathways, and material properties.</dd>
       </div>
       <div>
+        <dt>Molecular Dynamics</dt>
+        <dd>Molecular dynamics (MD) simulations then follow these systems in motion at finite temperature, capturing how ions and molecules move through materials and across surfaces, behavior that static calculations miss.</dd>
+      </div>
+      <div>
         <dt>Microkinetic Models</dt>
-        <dd>These quantum-mechanical insights are integrated into microkinetic models to simulate real-world performance and identify bottlenecks, whether in a catalytic cycle or a battery's charge-discharge process.</dd>
+        <dd>These atomic-scale insights are integrated into microkinetic models to simulate real-world performance and identify bottlenecks, whether in a catalytic cycle or a battery's charge-discharge process.</dd>
       </div>
       <div>
         <dt>Machine Learning</dt>

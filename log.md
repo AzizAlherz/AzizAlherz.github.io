@@ -4,6 +4,21 @@ All changes to the Alherz Lab website are recorded here in reverse chronological
 
 ---
 
+## 2026-12-12 (molecular dynamics added to the methods)
+
+Requested by Aziz: add molecular dynamics to the lab's methods, especially in "Computation-Driven Discovery". All in `_pages/about.md`.
+
+### Copy
+- **Computation-Driven Discovery**: new second row in the methods list, between DFT and Microkinetic Models: "Molecular Dynamics: Molecular dynamics (MD) simulations then follow these systems in motion at finite temperature, capturing how ions and molecules move through materials and across surfaces, behavior that static calculations miss." The list now reads DFT → molecular dynamics → microkinetic models → machine learning.
+- Same section, Microkinetic Models row: "These quantum-mechanical insights…" → "These atomic-scale insights…", because the row now follows both DFT and MD.
+- Hero sentence and the page `description`: "We use DFT, microkinetic modeling, and machine learning…" → "We use DFT, molecular dynamics, microkinetic modeling, and machine learning…".
+- Not changed: the CV's Skills list (no "Molecular Dynamics" line added) and the software logo row (no MD code named).
+
+### Verification
+- Local preview: four rows in the methods list at 375, 768 and 1440px, no horizontal scroll. The hero sentence is one line longer (3 lines at 1440px, 5 on a phone).
+
+---
+
 ## 2026-12-12 (profile icons, publication numbers, homepage wording)
 
 Seven changes requested by Aziz after the overhaul.
