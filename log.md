@@ -6,6 +6,26 @@ All changes to the Alherz Lab website are recorded here in reverse chronological
 
 ## 2026-12-12
 
+### Backup
+- Full copy of the site folder (including `.git`) made before the fixes below: `AlherzLabWebsite/20261212_backup/` (sibling of `AzizAlherz.io`, so it is not deployed). Checked identical with `diff -rq`. Note: its `.git/config` holds the same remote URL as the live folder.
+
+### Fixes (web review "Must fix" items)
+- **Homepage opening says what the lab does** (`_pages/about.md`): replaced the "Department of Chemical Engineering / Assistant Professor" header with an `<h1>` "Alherz Lab", a one-sentence research summary (same wording as the page's meta description), and a line "Assistant Professor · Department of Chemical Engineering · Kuwait University". KU logo shrunk from max-height 200px to 120px; its alt text changed from "KU Logo" to "Kuwait University Department of Chemical Engineering". On a 375px phone the summary now ends ~340px from the top (was below two screens of scrolling).
+- **Real section headings** (`_pages/about.md`): the six section titles (Education … Join Our Team!) were `<span>`s styled to look like headings; now `<h2>` with the same inline size/centering (`border-bottom:none; padding-bottom:0` cancels the theme's h2 underline). The page previously had no H1/H2.
+- **Homepage image weight ~8.4 MB → ~215 KB**: new resized WebP copies `images/MNCs-TOC.webp` (1540×861, 132 KB; was 5.1 MB PNG 2904×1622), `images/ResearchAreas.webp` (1540×477, 62 KB; was 1.4 MB PNG 4326×1338), `images/PersonalImage.webp` (400×414, 17 KB; was 1.85 MB PNG 1549×1600). Made with `cwebp -q 85 -alpha_q 100 -resize`; transparency kept. `about.md` and `_config.yml` (`author.avatar`) now point to the WebP files. The original PNGs are left in `images/` unchanged.
+- **Link contrast** (WCAG AA needs 4.5:1):
+  - `_sass/theme/_default_light.scss`: `--global-link-color` #52adc8 → #1a6f8a (2.6:1 → 5.7:1 on white); `--global-link-color-visited` → #2a7284 (5.5:1).
+  - `_sass/theme/_default_dark.scss`: `$link` #0ea1c5 → #5cc8e6 (3.1:1 → 4.8:1 on #474747); `$link-dark` (hover) now mixes toward white instead of black so hover text stays readable (6.3:1).
+- **Theme toggle reachable by keyboard** (`_includes/masthead.html`): the `<a role="button">` had no `href` (skipped by Tab) and its label pointed at an `aria-hidden` icon. Added `href="#"` and `aria-label="Toggle light and dark theme"`, plus a short inline script that cancels the `#` jump and lets Space activate it. Kept as a link rather than a `<button>` because `jquery.greedy-navigation.js` selects every `#site-nav button` as the phone-menu button.
+
+### Verification
+- Built locally with Jekyll 3.10 (github-pages 233) and checked at 375/768/1440px, light and dark: no sideways scroll; phone menu opens; headings H1 + 6×H2; link contrast measured in the browser (5.70 light, 4.80 dark); Tab reaches the toggle, Enter and Space both switch the theme without scrolling.
+- Local build setup: gems in `vendor/bundle` (git-ignored). Ruby 3.4.1 here has no C++ compiler configured, so eventmachine needed `MAKEFLAGS="CXX=<wrapper calling xcrun clang++ -isysroot $(xcrun --show-sdk-path) -I$SDK/usr/include/c++/v1>"`.
+
+### Known, not changed
+- `_default_light.scss` `--global-link-color-hover: mix(#000, #2f7f93, 25%)` is emitted literally (Sass does not evaluate functions inside custom properties), so that hover color is invalid in browsers. Pre-existing.
+- The hamburger button has `outline: none` (`_sass/layout/_navigation.scss`), so its keyboard focus is invisible. Pre-existing.
+
 ### New Content
 - **New publication:** Added `_publications/2026-006.md` — "On the Mechanism of Catalytic Chain Transfer Photopolymerization (CCTP²): the Good, the Bad, and the Ugly," *ACS Catalysis*, published online December 5, 2026 (Crossref `published-online`). DOI: https://doi.org/10.1021/acscatal.6c08369. Authors: Bagnall, N. R., Jones, M. H., Kosak, T. M., Donovan, B. R., Alherz, A. W., & Worrell, B. T. (Alherz and Worrell corresponding). Excerpt summarized from the abstract. No volume/pages yet (ASAP). The superscript in "CCTP²" is the Unicode ² character so it renders in page titles and meta tags.
 - **TOC graphic:** `new_items/TOC_cs-2026-08369u_0013.png` (834×453, also copied to `toc_figures/`) → `images/toc/2026-006.png` (520×282), scaled with `sips`.

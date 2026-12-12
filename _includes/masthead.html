@@ -16,7 +16,7 @@
             <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <a role="button" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
+            <a href="#" role="button" aria-label="Toggle light and dark theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
           </li>
         </ul>
         <ul class="hidden-links hidden"></ul>
@@ -24,3 +24,14 @@
     </div>
   </div>
 </div>
+<script>
+  // Theme toggle is a link so the nav script's `#site-nav button` selector skips it.
+  // Stop it jumping to "#", and let Space activate it like a button (Enter already does).
+  (function () {
+    var t = document.querySelector('#theme-toggle a');
+    t.addEventListener('click', function (e) { e.preventDefault(); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === ' ') { e.preventDefault(); t.click(); }
+    });
+  })();
+</script>

@@ -9,23 +9,21 @@ redirect_from:
 ---
 
 <div style="text-align:center;">
-  <span style="font-size:2em; font-weight:bold;">Department of Chemical Engineering</span><br>
-  <span style="font-size:1.5em;">Assistant Professor</span>
-
+  <h1 style="font-size:2.2em; margin-bottom:0.3em;">Alherz Lab</h1>
+  <p style="font-size:1.25em; text-align:center; margin-top:0;">We use DFT, microkinetic modeling, and machine learning to design catalysts and materials for CO₂ reduction, hydrogen storage, and clean energy.</p>
+  <p style="text-align:center;">Assistant Professor · Department of Chemical Engineering · Kuwait University</p>
 </div>
 
 <div style="text-align:center;">
 <a href="https://engineering.ku.edu.kw/che" target="_blank">
-  <img src="/images/KULogo.png" alt="KU Logo" style="max-height:200px; max-width:100%; height:auto;">
+  <img src="/images/KULogo.png" alt="Kuwait University Department of Chemical Engineering" style="max-height:120px; max-width:100%; height:auto;">
 </a>
  </div>
 
 
 
 ---
-<div style="text-align:center; margin-top:40px; margin-bottom:20px;">
-  <span style="font-size:2.2em; font-weight:bold;">Education</span>
-</div>
+<h2 style="text-align:center; font-size:2.2em; margin-top:40px; margin-bottom:20px; border-bottom:none; padding-bottom:0;">Education</h2>
 
 Dr. Alherz received his B.S., M.S., and Ph.D. in Chemical Engineering from the **University of Colorado Boulder**, under the supervision of **Prof. Charles B. Musgrave**.
 
@@ -36,9 +34,7 @@ Dr. Alherz received his B.S., M.S., and Ph.D. in Chemical Engineering from the *
 </a>
 
 ---
-<div style="text-align:center; margin-top:40px; margin-bottom:20px;">
-  <span style="font-size:2.2em; font-weight:bold;">Research Areas</span>
-</div>
+<h2 style="text-align:center; font-size:2.2em; margin-top:40px; margin-bottom:20px; border-bottom:none; padding-bottom:0;">Research Areas</h2>
 
 
 My research is focused on designing functional materials for a variety of applications in sustainability and clean energy:
@@ -52,13 +48,11 @@ My research is focused on designing functional materials for a variety of applic
 * **Carbon Capture:** Engineering advanced materials and processes for the selective and low-energy capture of CO2 from industrial sources and the atmosphere.
 
 
-<img src="images/ResearchAreas.png" alt="ResearchAreas" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+<img src="images/ResearchAreas.webp" alt="ResearchAreas" style="max-width:100%; height:auto; display:block; margin:0 auto;">
 
 
 ---
-<div style="text-align:center; margin-top:40px; margin-bottom:20px;">
-  <span style="font-size:2.2em; font-weight:bold;">Engineering a Sustainable Energy Future</span>
-</div>
+<h2 style="text-align:center; font-size:2.2em; margin-top:40px; margin-bottom:20px; border-bottom:none; padding-bottom:0;">Engineering a Sustainable Energy Future</h2>
 
 
 Our research program is dedicated to confronting one of the 21st century's most pressing challenges: the transition from a fossil fuel-based economy to a sustainable and secure energy future. We believe this transition requires a two-pronged approach.
@@ -71,12 +65,10 @@ The Alherz Lab tackles both fronts of this grand challenge. We use advanced comp
 
 
 
-<img src="images/MNCs-TOC.png" alt="MNCs TOC" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+<img src="images/MNCs-TOC.webp" alt="MNCs TOC" style="max-width:100%; height:auto; display:block; margin:0 auto;">
 
 ---
-<div style="text-align:center; margin-top:40px; margin-bottom:20px;">
-  <span style="font-size:2.2em; font-weight:bold;">Computation-Driven Discovery</span>
-</div>
+<h2 style="text-align:center; font-size:2.2em; margin-top:40px; margin-bottom:20px; border-bottom:none; padding-bottom:0;">Computation-Driven Discovery</h2>
 
 
 We operate at the interface of quantum chemistry, materials science, and data science to accelerate the discovery of next-generation materials for energy applications. Our methodology is built on a multi-scale modeling framework:
@@ -101,9 +93,7 @@ We operate at the interface of quantum chemistry, materials science, and data sc
 This integrated computational toolkit allows us to tackle complex problems across the energy landscape, from designing selective molecular catalysts to engineering high-capacity energy storage materials, and to rationally design them from first principles.
 
 ---
-<div style="text-align:center; margin-top:40px; margin-bottom:20px;">
-  <span style="font-size:2.2em; font-weight:bold;">Collaborations</span>
-</div>
+<h2 style="text-align:center; font-size:2.2em; margin-top:40px; margin-bottom:20px; border-bottom:none; padding-bottom:0;">Collaborations</h2>
 
 
 Our research is highly collaborative and enriched by strong international partnerships with leading experimental and computational groups around the world:
@@ -119,9 +109,7 @@ Our research is highly collaborative and enriched by strong international partne
 
 
 ---
-<div style="text-align:center; margin-top:40px; margin-bottom:20px;">
-  <span style="font-size:2.2em; font-weight:bold;">Join Our Team!</span>
-</div>
+<h2 style="text-align:center; font-size:2.2em; margin-top:40px; margin-bottom:20px; border-bottom:none; padding-bottom:0;">Join Our Team!</h2>
 
 **We are actively seeking motivated M.S. and Ph.D. students and Research Assistants to join our group!**
 

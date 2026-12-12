@@ -12,8 +12,8 @@ $background                 : #474747;
 $background-light           : mix(#fff, $background, 80%);
 $background-lighter         : mix(#fff, $background, 90%);
 $text                       : #ffffff;
-$link                       : #0ea1c5;
-$link-dark                  : mix(#000, $link, 25%);
+$link                       : #5cc8e6; // was #0ea1c5 (3.1:1 on bg); now 4.8:1
+$link-dark                  : mix(#fff, $link, 40%); // hover: lighter, so it stays readable on the dark bg
 $link-light                 : mix(#fff, $link, 25%);
 
 /* Color codes used for the site */
