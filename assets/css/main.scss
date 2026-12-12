@@ -14,6 +14,7 @@
     "themes",
     "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
     "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
+    "tokens",
 
     "include/mixins",
     "vendor/susy/susy",
@@ -25,46 +26,12 @@
     "layout/tables",
     "layout/buttons",
     "layout/notices",
-    "layout/masthead",
-    "layout/navigation",
-    "layout/footer",
     "syntax",
 
     "layout/forms",
 
     "layout/page",
     "layout/archive",
-    "layout/sidebar",
-    "layout/json_cv",
 
-    "vendor/font-awesome/fontawesome",
-    "vendor/font-awesome/solid",
-    "vendor/font-awesome/brands"
+    "layout/site"
 ;
-
-/* Justified text site-wide */
-p, li, .page__content {
-  text-align: justify;
-}
-
-/* Publication TOC graphics (set via `tocimage` in _publications/*.md) */
-.archive__item--toc {
-  @include clearfix;
-}
-
-.archive__item-toc {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  height: auto;
-  margin: 0.5em 0 1em;
-  border-radius: $border-radius;
-  background-color: #fff; /* RSC graphics have transparent backgrounds */
-
-  @include breakpoint($medium) {
-    float: right;
-    width: 40%;
-    margin: 0.25em 0 1em 1.5em;
-  }
-}
-

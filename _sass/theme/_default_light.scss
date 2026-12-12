@@ -26,22 +26,38 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Default light theme for the site */
+/* Default light theme for the site (see DESIGN.md) */
 :root {
-    --global-base-color                 : #{$gray};
-    --global-bg-color                   : #fff;
-    --global-footer-bg-color            : #f2f3f3;
-    --global-border-color               : #{$lighter-gray};
-    --global-dark-border-color          : #bdc1c4;
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-gray};
-    --global-fig-caption-color          : mix(#fff,  #{$dark-gray}, 25%);
-    --global-link-color                 : #1a6f8a; // was #52adc8 (2.6:1 on white); now 5.7:1
-    --global-link-color-hover           : mix(#000, #2f7f93, 25%);
-    --global-link-color-visited         : #2a7284; // 5.5:1 on white
-    --global-masthead-link-color        : #{$dark-gray};
-    --global-masthead-link-color-hover  : mix(#000, #{$gray}, 25%);    
-    --global-text-color                 : #{$dark-gray};
-    --global-text-color-light           : #{$light-gray};
-    --global-thead-color                : #{$lighter-gray};
+    --color-bg                          : #fbfaf7;
+    --color-surface                     : #ffffff;
+    --color-sunken                      : #f3f1ec;
+    --color-text                        : #1b1f24;
+    --color-muted                       : #5a626b;
+    --color-border                      : #e4e1d9;
+    --color-border-strong               : #c9c4b8;
+    --color-accent                      : #17647c;
+    --color-accent-hover                : #0f4c5f;
+    --color-on-accent                   : #ffffff;
+    --color-figure                      : #ffffff;
+    --color-success                     : #2e7d4f;
+    --color-warning                     : #8a5a00;
+    --color-error                       : #b3261e;
+
+    /* The theme's original variables, mapped onto the tokens above */
+    --global-base-color                 : var(--color-muted);
+    --global-bg-color                   : var(--color-bg);
+    --global-footer-bg-color            : var(--color-sunken);
+    --global-border-color               : var(--color-border);
+    --global-dark-border-color          : var(--color-border-strong);
+    --global-code-background-color      : var(--color-surface);
+    --global-code-text-color            : var(--color-text);
+    --global-fig-caption-color          : var(--color-muted);
+    --global-link-color                 : var(--color-accent);
+    --global-link-color-hover           : var(--color-accent-hover);
+    --global-link-color-visited         : var(--color-accent);
+    --global-masthead-link-color        : var(--color-text);
+    --global-masthead-link-color-hover  : var(--color-accent);
+    --global-text-color                 : var(--color-text);
+    --global-text-color-light           : var(--color-muted);
+    --global-thead-color                : var(--color-border);
 }

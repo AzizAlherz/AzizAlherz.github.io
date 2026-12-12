@@ -1,0 +1,25 @@
+{% comment %}
+  One publication in a list. Expects `post`; pass summary=false to leave the summary out,
+  and number=N to show the publication's number to the left of its graphic.
+  The author list is the part of `citation` before " (year)", so citations must start
+  "Authors (Year). ...".
+{% endcomment %}
+{% include base_path %}
+{% assign authors = post.citation | split: " (" | first | replace: "Alherz, A. W.", "<strong>Alherz, A. W.</strong>" | replace: "Alherz, A.,", "<strong>Alherz, A.</strong>," %}
+<li class="pub{% if include.number %} pub--numbered{% endif %}">
+  {% if include.number %}<span class="pub__num">{{ include.number }}</span>{% endif %}
+  {% if post.tocimage %}
+    <img class="pub__thumb" src="{{ post.tocimage | prepend: "/images/" | prepend: base_path }}" alt="" loading="lazy">
+  {% endif %}
+  <div>
+    <h3 class="pub__title"><a href="{{ post.paperurl | default: post.url }}">{{ post.title }}</a></h3>
+    {% if authors %}<p class="pub__authors">{{ authors }}</p>{% endif %}
+    <p class="pub__venue"><i>{{ post.venue }}</i> · {{ post.date | date: "%Y" }}</p>
+    {% if post.excerpt and include.summary != false %}
+      <details class="pub__summary">
+        <summary>Summary</summary>
+        {{ post.excerpt | markdownify }}
+      </details>
+    {% endif %}
+  </div>
+</li>

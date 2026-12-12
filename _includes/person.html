@@ -1,0 +1,11 @@
+{% comment %} One lab member in a .people list. Expects `member` (a _team entry). {% endcomment %}
+<li class="person">
+  {% if member.photo %}<img class="person__photo" src="{{ base_path }}/images/team/{{ member.photo }}" alt="" width="64" height="64" loading="lazy">{% endif %}
+  <div>
+    <p class="person__name">{{ member.name }}</p>
+    <p class="person__role">{% if member.degree %}{{ member.degree }}, {% endif %}{{ member.institution }}{% if member.role == 'alumni' and member.end_date %} ({{ member.end_date | date: "%Y" }}){% endif %}</p>
+    {% if member.project %}<p class="person__detail">Project: {{ member.project }}</p>{% endif %}
+    {% if member.current_position %}<p class="person__detail">Now: {{ member.current_position }}</p>{% endif %}
+    {% if member.email %}<p class="person__detail"><a href="mailto:{{ member.email }}">{{ member.email }}</a></p>{% endif %}
+  </div>
+</li>

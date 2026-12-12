@@ -8,11 +8,7 @@ html {
   /* apply a natural box layout model to all elements */
   box-sizing: border-box;
   background-color: var(--global-bg-color);
-  font-size: 16px;
-
-  @include breakpoint($medium) {
-    font-size: 18px;
-  }
+  font-size: 100%;
 
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;
@@ -68,19 +64,6 @@ audio:not([controls]) {
 
 a {
   color: var(--global-link-color);
-}
-
-/* Apply focus state */
-
-a:focus {
-  @extend %tab-focus;
-}
-
-/* Remove outline from links */
-
-a:hover,
-a:active {
-  outline: 0;
 }
 
 /* Prevent sub and sup affecting line-height in all browsers */

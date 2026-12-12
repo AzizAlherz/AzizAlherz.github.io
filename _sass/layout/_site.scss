@@ -1,0 +1,852 @@
+/* ==========================================================================
+   SITE COMPONENTS (see DESIGN.md)
+   Header, footer, page layout and the content components used by the pages.
+   Values come from the tokens in _tokens.scss and theme/_default_*.scss.
+   ========================================================================== */
+
+/*
+   Layout
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-main {
+  padding: var(--space-7) 0 var(--section-gap);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -10rem;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+
+  &:focus {
+    top: var(--space-2);
+  }
+}
+
+/*
+   Header
+   ========================================================================== */
+
+.site-header {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: 3.5rem;
+}
+
+.site-header__brand {
+  margin-right: auto;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 var(--space-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.theme-toggle__moon,
+html[data-theme="dark"] .theme-toggle__sun {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle__moon {
+  display: block;
+}
+
+/* Phones: links sit in a panel under the header, opened by the Menu button.
+   Without JavaScript the panel is simply always open. */
+.site-nav {
+  order: 4;
+  flex-basis: 100%;
+
+  ul {
+    padding-bottom: var(--space-3);
+  }
+
+  a {
+    display: block;
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+
+    &:hover {
+      color: var(--color-accent);
+    }
+
+    &[aria-current] {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+  }
+}
+
+.js .site-nav {
+  display: none;
+
+  &.is-open {
+    display: block;
+  }
+}
+
+@include breakpoint($medium) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+    column-gap: var(--space-5);
+    min-height: 4rem;
+  }
+
+  .site-header__menu-button {
+    display: none;
+  }
+
+  .site-nav,
+  .js .site-nav {
+    display: block;
+    order: 0;
+    flex-basis: auto;
+
+    ul {
+      display: flex;
+      gap: var(--space-6);
+      padding: 0;
+    }
+
+    a {
+      padding: var(--space-2) 0;
+      border-top: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--color-muted);
+      font-size: var(--text-small);
+
+      &:hover {
+        color: var(--color-text);
+      }
+
+      &[aria-current] {
+        border-bottom-color: var(--color-accent);
+        color: var(--color-text);
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+/*
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding: var(--space-7) 0 var(--space-5);
+  background: var(--color-sunken);
+  color: var(--color-muted);
+  font-size: var(--text-small);
+
+  p {
+    margin: 0;
+  }
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-5);
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-8);
+  }
+}
+
+.site-footer__name {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+
+  a {
+    color: inherit;
+  }
+}
+
+/*
+   Small pieces
+   ========================================================================== */
+
+.button {
+  display: inline-block;
+  padding: var(--space-3) 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.button--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+
+  &:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+}
+
+.button--secondary {
+  border-color: var(--color-border-strong);
+  color: var(--color-accent);
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--color-accent);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Inline list of quiet links: profiles in the hero and the footer */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Row of profile icons (homepage hero). Each link is a 44px target around a 22px icon;
+   the negative margin lines the first icon up with the text above it. */
+.icon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0 0 0 -0.6875rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--color-muted);
+    border-radius: var(--radius);
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: currentColor;
+  }
+}
+
+.prose {
+  max-width: var(--width-prose);
+
+  p {
+    margin: 0 0 1.1em;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.figure {
+  display: block;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    background: var(--color-figure);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+}
+
+/* For a figure that is transparent outside its own panels: no white backing or frame,
+   so the page shows between the panels in both themes. */
+.figure--bare img {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Institution logos: small, on a light chip so they survive dark mode */
+.logo-chip {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-figure);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  line-height: 0;
+
+  img {
+    display: block;
+    width: auto;
+    height: 2.75rem;
+  }
+}
+
+.logo-chip--tall img {
+  height: 4.5rem;
+}
+
+.logo-chip--wide img {
+  height: 2rem;
+}
+
+/*
+   Homepage
+   ========================================================================== */
+
+.hero {
+  padding: var(--space-7) 0 var(--section-gap);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    gap: var(--space-8);
+  }
+}
+
+.hero__title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-display);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.hero__lead {
+  max-width: 34em;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.hero__who {
+  margin: var(--space-4) 0 0;
+  color: var(--color-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+
+.hero__portrait {
+  order: -1;
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+
+  @include breakpoint($medium) {
+    order: 0;
+    width: 12rem;
+    height: 12rem;
+  }
+}
+
+/* A homepage section: hairline across the content width, then the content */
+.section {
+  padding-bottom: var(--section-gap);
+
+  > .container::before {
+    content: "";
+    display: block;
+    margin-bottom: calc(var(--section-gap) * 0.75);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.section__more {
+  margin: var(--space-5) 0 0;
+}
+
+.section__title {
+  margin: 0 0 var(--space-5);
+}
+
+.section__intro {
+  max-width: var(--width-prose);
+  margin: 0 0 var(--space-6);
+}
+
+/* Text beside a figure, or two unlike columns */
+.split {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+
+  @media (min-width: 60em) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: var(--space-8);
+  }
+}
+
+.areas {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+
+  @include breakpoint($medium) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.area {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-accent);
+
+  h3 {
+    margin: 0 0 var(--space-1);
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+}
+
+/* Term on the left, explanation on the right, hairlines between rows */
+.deflist {
+  margin: 0 0 var(--space-5);
+  border-top: 1px solid var(--color-border);
+
+  div {
+    display: grid;
+    gap: var(--space-1) var(--space-6);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+
+    @include breakpoint($medium) {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+.logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/*
+   Inner pages (single, talk and archive layouts)
+   ========================================================================== */
+
+.page,
+.archive {
+  max-width: 50rem;
+}
+
+.page__header {
+  margin-bottom: var(--space-6);
+
+  p {
+    margin: var(--space-2) 0 0;
+    color: var(--color-muted);
+  }
+}
+
+.page__content,
+.archive {
+  /* running text keeps to reading width; component lists (with a class) use the full column */
+  > p,
+  > ul:not([class]),
+  > ol,
+  > dl,
+  > blockquote {
+    max-width: var(--width-prose);
+  }
+
+  > h2 {
+    margin-top: var(--space-7);
+  }
+}
+
+.page__figure {
+  max-width: 32.5rem;
+  margin-bottom: var(--space-5);
+}
+
+.page__citation {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+/* Course and talk entries, and the entries listed on the CV */
+.archive__item {
+  max-width: var(--width-prose);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  p {
+    margin: 0 0 var(--space-3);
+  }
+
+  > :last-child,
+  li > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.archive__item-title {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+  }
+}
+
+.archive__item-meta {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+/*
+   Publications
+   ========================================================================== */
+
+.pub-year {
+  margin: var(--space-7) 0 0;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-h2);
+}
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  @include breakpoint($small) {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.pub-list--first {
+  border-top: 1px solid var(--color-border);
+}
+
+/* Numbered entries (Publications page): the number has its own column at the left edge,
+   level with the year heading; the graphic and text move right to make room. */
+.pub--numbered {
+  grid-template-columns: auto minmax(0, 1fr);
+
+  > * {
+    grid-column: 2;
+  }
+
+  > .pub__num {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  @include breakpoint($small) {
+    grid-template-columns: auto 11rem minmax(0, 1fr);
+
+    > div {
+      grid-column: 3;
+    }
+  }
+}
+
+.pub__num {
+  min-width: 1.5rem;
+  color: var(--color-muted);
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+
+.pub__thumb {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  padding: var(--space-1);
+  background: var(--color-figure);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.pub__title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+  }
+}
+
+.pub__authors {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
+
+  strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+}
+
+.pub__venue {
+  padding-top: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--text-small);
+}
+
+.pub__summary {
+  padding-top: var(--space-2);
+  font-size: var(--text-small);
+  line-height: 1.55;
+
+  summary {
+    width: fit-content;
+    color: var(--color-accent);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-accent-hover);
+    }
+  }
+
+  p {
+    max-width: var(--width-prose);
+    padding-top: var(--space-2);
+  }
+}
+
+/*
+   Group
+   ========================================================================== */
+
+.people {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoint($medium) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.person {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.person--wide {
+  grid-column: 1 / -1;
+}
+
+.person__photo {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.person__name {
+  font-weight: 600;
+}
+
+.person__role {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+.person__detail {
+  padding-top: var(--space-1);
+  font-size: var(--text-small);
+}
+
+/*
+   Print
+   ========================================================================== */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none;
+  }
+}

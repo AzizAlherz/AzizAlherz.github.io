@@ -4,6 +4,137 @@ All changes to the Alherz Lab website are recorded here in reverse chronological
 
 ---
 
+## 2026-12-12 (profile icons, publication numbers, homepage wording)
+
+Seven changes requested by Aziz after the overhaul.
+
+### New Content
+- **Profile icons in the hero** (`_includes/profile-icons.html`, new; included in `_pages/about.md` under the two buttons): Email, Google Scholar, ORCID, Scopus, GitHub, LinkedIn as inline SVG icons (24×24 grid, Simple Icons shapes for the five brands, a plain envelope for email). Links come from `author` in `_config.yml`, the same values the footer uses. Each link has an `aria-label` and a `title`. Styles: `.icon-links` in `_sass/layout/_site.scss` (44px targets around 22px icons, muted color, accent on hover).
+- **Collaborator**: Prof. Momo Safari, "Hasselt University | IUMAT", linked to his Hasselt University page, added as the fifth entry of the Collaborations list in `_pages/about.md`.
+
+### Publications numbering
+- `_pages/publications.html`: removed the "26 peer-reviewed journal articles." sentence (the Google Scholar sentence stays). Each entry now shows its number, newest = highest, oldest = 1, computed from the collection (`pubs.size | minus: forloop.index0`), so a new publication renumbers nothing by hand.
+- The list order is now `site.publications | reverse` (date, then file name) instead of `sort: "date" | reverse`. Why: Liquid's `sort` gives no fixed order to articles that share a date, and the CV uses the collection order, so the two pages could have numbered the same article differently. Effect: within 2018 and within 2022, three articles each changed places (their `date` is the same placeholder, `YYYY-01-01`); they now follow the file numbers (`2022-003`, `-002`, `-001`). Give those files real dates if the true order differs.
+- `_includes/publication-entry.html`: optional `number` parameter adds `<span class="pub__num">` and the class `pub--numbered`. The homepage's three recent publications pass no number and are unchanged.
+- `_sass/layout/_site.scss`: `.pub--numbered` gives the number its own column at the left edge, level with the year heading; the graphic and text move right (24px column plus the gap). Same on phones, where the graphic and text stack beside the number. `.pub__num`: serif 600, 20px, muted, right-aligned.
+- `_pages/cv.md`: the Publications list is now `<ol reversed>`, so the browser numbers it from the count down to 1 with no number written in the file.
+
+### Fixes
+- **Research figure in dark mode** (`ResearchAreas.webp` on the homepage): the image is already transparent between its three panels; the white came from the white backing every figure gets. New modifier `.figure--bare` (no backing, border or radius) on that figure, so the page shows between the panels in both themes. The image file is unchanged.
+- `_pages/about.md`: "All 26 publications" link under Recent Publications now reads "All publications".
+
+### Copy (less hydrogen storage, more battery energy storage)
+- Hero sentence and the page `description`: "…CO₂ reduction, hydrogen storage, and clean energy" → "…CO₂ reduction, energy storage, and clean energy".
+- Research area "Energy Storage & Conversion": now "Computationally screening and designing novel materials for advanced battery technologies, including their ionic transport and charge-discharge behavior, as well as materials for hydrogen (H₂) storage."
+- "Engineering a Sustainable Energy Future", third paragraph: last sentence now "Our work in this area focuses on next-generation battery materials: we model ionic transport and the charge-discharge process to guide their design." (hydrogen storage no longer mentioned there).
+- Hydrogen storage is now mentioned once on the homepage (the research area), down from three times. The battery wording reuses terms already on the page ("ionic transport", "charge-discharge process").
+
+### Verification
+- Production build succeeds. Publications page: 26 entries numbered 26 to 1 in strict order; CV: 26 items in the reversed list; every number points to the same article on both pages (compared by article link).
+- Local preview at 375, 768 and 1440px: no horizontal scroll on Home, Publications or CV. Icons checked enlarged (all six shapes correct), one row on phones, first icon lined up with the text. Keyboard: Tab reaches each icon with the focus ring. Contrast: icons and numbers 5.93:1 light, 7.67:1 dark; every text node on the three pages passes in both themes.
+- Dark mode: the three figure panels sit directly on the page background.
+
+### Housekeeping
+- `DESIGN.md`: new components "Profile icons" and the numbered publication entry; "Figure" gains the bare variant; the icons rule now allows the profile icons.
+- `WEBSITE_MASTER.md` §2, §3.1, §3.2, §3.3, §10 and `WEBSITE_DASHBOARD.html` (changelog) updated.
+
+---
+
+## 2026-12-12 (template cleanup)
+
+Removed, at Aziz's request, the template pages and theme files that nothing uses after the overhaul. All were tracked in git, so they can be restored from commit `d40a337`.
+
+### Removed
+- **Template pages** (`_pages/`): `archive-layout-with-content.md`, `category-archive.html`, `collection-archive.html`, `cv-json.md`, `markdown.md`, `non-menu-page.md`, `page-archive.html`, `portfolio.html`, `tag-archive.html`, `terms.md`, `year-archive.html`, `workshops.html` (listed a `workshops` collection that does not exist). Their URLs (`/markdown/`, `/terms/`, `/cv-json/`, `/tags/`, `/categories/`, `/year-archive/`, `/portfolio/`, `/Workshops/`, `/nmp/`, `/md/`, `/resume-json` and the others) now return the 404 page.
+- **Placeholder content and data**: `_posts/2012-08-14-blog-post-1.md`, `_drafts/post-draft.md`, `_data/cv.json` (sample "GitHub University" CV), `_data/comments/` (sample comments), `scripts/cv_markdown_to_json.py`, `scripts/update_cv_json.sh` (only served the JSON CV page).
+- **Includes no layout or page references**: `author-profile.html`, `sidebar.html`, `social-share.html`, `post_pagination.html`, `page__taxonomy.html`, `page__hero.html`, `breadcrumbs.html`, `category-list.html`, `tag-list.html`, `comment.html`, `comments.html`, `comments-providers/`, `cv-template.html`, `read-time.html`, `paginator.html`, `toc`, `gallery`, `feature_row`, `group-by-array`, `nav_list`.
+- **Unused layouts**: `archive-taxonomy.html`, `cv-layout.html`, `splash.html`.
+- **Old scripts**: `assets/js/main.min.js`, `_main.js`, `theme.js`, `collapse.js`, `plugins/`; `assets/css/collapse.css`; `package.json` (it only built the old bundle).
+- **Style partials**: `_sass/layout/_masthead.scss`, `_footer.scss`, `_sidebar.scss`, `_navigation.scss`, `_json_cv.scss`, `_sass/theme/_air_light.scss`, `_air_dark.scss`. `assets/css/main.scss` no longer imports `layout/navigation`, `layout/json_cv` or Font Awesome.
+- **Icon fonts**: `_sass/vendor/font-awesome/`, `assets/webfonts/` (Font Awesome), `assets/css/academicons*.css`, `assets/fonts/academicons.*`, and the Academicons `<link>` in `_includes/head/custom.html`. No built page used an icon class. `_sass/_syntax.scss`: removed the code-block corner icon that needed Font Awesome.
+
+### Housekeeping
+- `_config.yml`: removed the empty `portfolio` collection and its defaults, and the `exclude:` lines for the deleted `assets/js/_main.js`, `assets/js/plugins`, `package.json*`.
+- `_pages/sitemap.md`: removed the empty "Posts" section.
+
+### Talk map removed (Aziz's decision, after the re-check)
+- Removed `_pages/talkmap.html`, `talkmap/` (map page, Leaflet files, `org-locations.js`), `talkmap.py`, `talkmap.ipynb`, `talkmap_out.ipynb` and `.github/workflows/scrape_talks.yml`. Why: the map plotted the template's four sample talks (London, Berkeley, Los Angeles, San Francisco), not the two real talks; the page text was template text; and the 850px map overflowed on phones and tablets. The page was public (Sitemap page and `sitemap.xml`) although not linked from Talks.
+- The workflow re-ran the notebook on every push touching `_talks/` and committed with `git add .`. It stops running once this change is pushed; until then it still exists on GitHub.
+- `_pages/talks.html`: removed the `{% if site.talkmap_link == true %}` link block. `_config.yml`: removed `talkmap_link`.
+- `/talkmap.html` and `/talkmap/map.html` now return the 404 page. `sitemap.xml` went from 41 to 39 URLs.
+
+### Kept on purpose
+- `markdown_generator/`, Docker files, `README.md`, `CONTRIBUTING.md`, `LICENSE`.
+- `_sass/layout/_buttons.scss`, `_forms.scss`, `_notices.scss`, `_tables.scss`, `_syntax.scss` and the susy/breakpoint vendor folders: still imported (forms extends `.btn`).
+- Template images in `images/` (`500x300.png`, `bio-photo*.jpg`, `editing-talk.png`, `profile.png`, `themes/`).
+
+### Verification
+- Production build (`JEKYLL_ENV=production`) succeeds; 18 HTML pages plus the publication pages are built; no built page references the removed scripts or icon fonts. `main.css` 157 KB → 46 KB (34 KB → 9.5 KB gzipped).
+- Browser re-check after the removals (local preview): Home, Publications, Group, Teaching, Talks, CV, Sitemap, 404, one publication, one course and one talk page all load with no failed requests and one H1 each. No horizontal scroll at 375, 768 or 1440px on any of them. Every text node on those 11 pages meets contrast in both themes (lowest 5.48:1 light, 7.67:1 dark). Phone menu, theme toggle and the publication "Summary" toggle work.
+
+### Follow-up fixes found during the re-check
+- `_pages/sitemap.md`: the page listed nine blank rows (untitled files such as redirects, `feed.xml`, `main.css`) and a "Page Not Found" row. It now starts with a Home link, skips untitled files and the 404 page, and capitalizes the collection headings (Publications, Talks, Teaching). Removed the unused `author_profile: true`.
+- `DESIGN.md`: the icons rule and the `--global-*` note no longer mention template pages or icon fonts.
+- After the talk map removal: production build succeeds (121 files); no built file mentions the talk map; Talks and Sitemap pages render with no horizontal scroll at 375, 768 and 1440px.
+- `WEBSITE_MASTER.md` (§2, §3.5, §3.6, §4.2–4.4, §5.3–5.5, §6.2, §6.5, §9, §10) and `WEBSITE_DASHBOARD.html` (page list, known issues, tech cards, changelog) updated to match. §3.5 now has the real details of the SBMR talk.
+
+---
+
+## 2026-12-12 (stylistic overhaul)
+
+Full restyle of the site to a written design system. Direction "Journal", chosen by Aziz from three rendered samples: serif headings over a sans body, warm paper background, one teal accent, hairlines instead of boxes. Also chosen: left-aligned text, self-hosted fonts, header name "Alherz Lab". Nothing committed yet at the time of writing. The pre-overhaul state is commit `d40a337` and the backup `AlherzLabWebsite/20261212_backup/`.
+
+### Design system
+- **New `DESIGN.md`** (repo root, added to `exclude:` in `_config.yml` so it is not published): color roles for light and dark with measured contrast, type scale, spacing scale, shape, components, imagery rules. Every later visual change should follow it.
+- **New `_sass/_tokens.scss`**: `@font-face` rules and the CSS custom properties for fonts, type sizes, spacing, widths and radius.
+- **Colors** (`_sass/theme/_default_light.scss`, `_default_dark.scss`): the `:root` and `html[data-theme="dark"]` blocks now define `--color-*` tokens (light: bg `#fbfaf7`, text `#1b1f24`, muted `#5a626b`, accent `#17647c`; dark: bg `#14181c`, text `#e8e6e1`, muted `#a3abb3`, accent `#6cc3da`). The theme's `--global-*` variables are mapped onto them, so old template pages follow too. Removed the dark file's unused `$background`/`$text`/`$link` variables.
+- **Fonts**: `assets/fonts/source-serif-4.woff2` (600), `source-sans-3.woff2` and `source-sans-3-italic.woff2` (variable 400 to 600). Subsets downloaded from Google Fonts (SIL OFL) with the `text=` option so they include Greek, sub/superscripts (₂, ²), Δ, ±, − and arrows; 172 KB in total. `_sass/_themes.scss`: `$serif`, `$sans-serif`, `$monospace` stacks updated, headings now use the serif, captions the sans.
+
+### Style
+- **`_sass/layout/_site.scss` (new, imported last in `assets/css/main.scss`)**: all components the pages use: container, skip link, header, phone menu, footer, buttons, eyebrow, link list, figure, logo chip, hero, sections, research areas, definition rows, publication entries, people, inner-page layout.
+- **`assets/css/main.scss`**: imports `tokens` and `layout/site`; no longer imports `layout/masthead`, `layout/footer`, `layout/sidebar`. Removed the custom rules at the end (site-wide `text-align: justify` and `.archive__item-toc`), so text is left-aligned.
+- **`_sass/layout/_base.scss`**: body is a flex column (footer sits at the bottom without the old absolute positioning and script); body 17px/1.6; headings weight 600 with the new sizes; links get color, hover and a 1px underline; one `:focus-visible` ring (2px accent, 2px offset) for every interactive element. Removed the `intro` fade-in keyframes and the global 0.2s transition on text elements (pages no longer start invisible).
+- **`_sass/layout/_reset.scss`**: root font size 100% at every width (was 16px, 18px from 768px); removed the old link focus/outline rules.
+- **`_sass/layout/_page.scss`, `_archive.scss`, `_navigation.scss`**: removed the float grid that made room for the sidebar, the fade-in animations, the rule under every `h2`, forced link underlines and the image hover shadow.
+
+### Layout and templates
+- **Header** (`_includes/masthead.html`, rewritten): "Alherz Lab" wordmark, nav links, theme toggle as a real `<button>` with inline SVG icons, and below 768px a `<button>` labelled "Menu" with `aria-expanded`/`aria-controls` (fixes the unlabeled menu button). Adds a "Skip to content" link. The current section is marked with `aria-current`, also on publication, course and talk detail pages.
+- **Footer** (`_includes/footer.html`, rewritten): lab name and department, links to Email, Google Scholar, ORCID, Scopus, GitHub, LinkedIn (from `author:` in `_config.yml`), copyright and Sitemap. Text is 5.5:1 or better on the footer background (was 1.63:1). Removed "Powered by Jekyll & AcademicPages", "FOLLOW: GITHUB FEED" and "Site last updated".
+- **`_includes/footer/custom.html` deleted**: it loaded polyfill.io, MathJax, Plotly and Mermaid on every page (about 1.25 MB). No real page used them; only the template demo page `_pages/markdown.md` did.
+- **Scripts**: new `assets/js/site.js` (900 bytes, no dependencies) handles the theme toggle and the phone menu; `_includes/scripts.html` loads it instead of `main.min.js`. `_includes/head.html` applies the saved or system theme before first paint and preloads the two main fonts. `assets/js/main.min.js`, `_main.js`, `theme.js` and `plugins/` are no longer loaded but were left in the repo.
+- **Layouts**: `_layouts/default.html` (new footer include), `single.html`, `talk.html`, `archive.html`, `archive-taxonomy.html` rewritten as a single column with `<main id="main">`; the sidebar include is gone from all of them. New `_layouts/home.html` for the homepage. `cv-layout.html` (unused) updated to the new footer include. Dropped from `single.html`/`talk.html`: share buttons, previous/next pager, taxonomy footer, comments, related posts.
+- **`_config.yml`**: `title` "Aziz Alherz" → "Alherz Lab" (browser tabs now read e.g. "Publications - Alherz Lab"); `DESIGN.md` added to `exclude:`.
+
+### Pages
+- **Homepage** (`_pages/about.md`, `layout: home`): rebuilt without inline styles. Hero (department eyebrow, H1, summary, "Aziz Alherz, Assistant Professor", Publications and Join the lab buttons, portrait); Research Areas as a two-column grid plus figure; Engineering a Sustainable Energy Future as text beside the figure; Computation-Driven Discovery as three definition rows with the four software logos as small chips; new Recent Publications (latest three, automatic); Collaborations beside Education (moved down from the top; KU and CU Boulder logos as small chips on white, so they stay readable in dark mode); Join Our Team with an "Email Dr. Alherz" button.
+  - Copy kept as written, except: "My research is focused" → "Our research is focused"; CO2/H2 → CO₂/H₂ in the research areas; bold removed from the three method names (they are now the row labels). Images got `width`/`height`, lazy loading and descriptive alt text.
+- **Publications** (`_pages/publications.html`, new `_includes/publication-entry.html`): entries sorted by date under year headings with jump links; each entry has the TOC graphic in a fixed 3:2 box, the title linking to the article (`paperurl`), authors taken from the start of `citation` with "Alherz, A. W." / "Alherz, A." in bold, journal and year, and the excerpt behind a "Summary" toggle. The repeated "Recommended citation" and "Link to Article" lines are gone from the list. Page height at 375px: 15,394px → 12,334px; at 768px: 12,094px → 7,021px.
+- **Publication detail pages** (`_layouts/single.html`): now show the TOC graphic, the excerpt, the citation and a "Read the article" button.
+- **Group** (`_pages/group.md`, new `_includes/person.html`): added a Principal Investigator entry; members in a two-column grid; a role with no members is no longer shown (removes "No current postdoctoral researchers" and "No alumni yet"); the postdoc invitation moved into the Join the Lab paragraph. Inline styles removed.
+- **Teaching, Talks** (`_includes/archive-single.html`, `archive-single-talk.html`): simpler entries (title, one meta line, description) at reading width.
+- **CV** (`_pages/cv.md`, `_includes/archive-single-cv.html`, `archive-single-talk-cv.html`): section headings are now `h2` (were `h1`); publications listed as citation plus an "Article" link; talks and courses as one line each; fixed invalid list markup.
+- **404** (`_pages/404.md`): added a "Go to the homepage" button.
+
+### Verification
+- Local Jekyll build (development) and a production build (`JEKYLL_ENV=production`, compressed HTML) both succeed. The production build showed that `//` comments inside inline scripts break once the HTML is compressed onto one line, so the head script uses a `/* */` comment.
+- Checked in the browser at 375, 768 and 1440px, light and dark: no sideways scroll on Home or Publications; fonts load (Source Serif 4 600, Source Sans 3 400–600 normal and italic); phone menu opens and closes and sets `aria-expanded`; theme toggle switches and is remembered; Tab reaches the skip link first and every focused element shows the ring.
+- Contrast measured in the browser. Light: body 15.9, muted text 5.9, links and accent 6.4, footer text 5.5, footer links 5.9, primary button 6.7. Dark: body 14.3, muted 7.7, links 8.9, footer text 8.0, primary button 9.4.
+- Homepage heading outline: H1, then H2 sections with H3 inside. All images have alt text.
+- Homepage transfer: about 2.7 MB → about 1.4 MB with everything loaded, about 0.4 MB before scrolling (figures and logos below the fold load lazily).
+
+### Known, not changed
+- Template leftovers still in the repo and still built: demo pages (`markdown.md`, `terms.md`, `cv-json.md`, `non-menu-page.md`, archive pages, portfolio, workshops), the 2012 placeholder blog post, and theme files no longer used by any layout (listed in `WEBSITE_MASTER.md` §9). Font Awesome and Academicons stay in the stylesheet (157 KB, 34 KB gzipped) only because those demo pages use them.
+- `_publications/2025-001.md`: the citation shortens the author list with "et al." before Alherz, so no name is bolded on that entry.
+- No social preview image (`og_image`) yet.
+- Copy was not edited beyond the three small changes listed above.
+- The two items under "Known, not changed" in the entry below no longer apply: the invalid hover color and the menu button's missing focus outline were both replaced by the new styles.
+
+### Housekeeping
+- `WEBSITE_MASTER.md` updated (§1, §2 incl. the missing Group page, §3.1–3.3, §4.2–4.4, §5.4, §6.1, §8, §9, §10) and `WEBSITE_DASHBOARD.html` (Group row, technology cards, changelog).
+- `.claude/launch.json`: a temporary `design-directions` preview entry was added for the three samples and removed again.
+
+---
+
 ## 2026-12-12
 
 ### Backup
