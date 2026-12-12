@@ -30,6 +30,7 @@ Skills
 ------
 * Computational Chemistry
   * Density Functional Theory (DFT)
+  * Molecular Dynamics (MD)
   * Microkinetic Modeling
   * Quantum Chemical Methods
 * Programming & Software
