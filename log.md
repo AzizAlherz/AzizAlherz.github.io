@@ -4,6 +4,23 @@ All changes to the Alherz Lab website are recorded here in reverse chronological
 
 ---
 
+## 2026-12-12 (Home link in the navigation)
+
+Requested by Aziz: not every visitor thinks to click "Alherz Lab" to get back to the homepage.
+
+### Navigation
+- `_data/navigation.yml`: new first entry, "Home" → `/`, before Publications. The navigation is now Home, Publications, Group, Teaching, Talks, CV. No template or style change: `_includes/masthead.html` already builds the links from this file and marks the current page, so Home gets the accent underline on the homepage only.
+- The site name "Alherz Lab" still links to the homepage as well.
+
+### Verification
+- Local preview: Home is first on every page checked (Home, Publications, CV, Sitemap, 404, a publication page). It is marked current on the homepage only; a publication page still marks Publications.
+- Fit: the six links stay on one row from 768px up (102px left between the site name and the first link at 768px, the tightest width). Below 768px they sit behind the Menu button, Home first, each row 52px tall. No horizontal scroll at 320, 375, 767, 768, 820, 1024 or 1440px.
+
+### Housekeeping
+- `DESIGN.md` (Header), `WEBSITE_MASTER.md` §2 and §10, and `WEBSITE_DASHBOARD.html` (changelog) updated.
+
+---
+
 ## 2026-12-12 (molecular dynamics added to the methods)
 
 Requested by Aziz: add molecular dynamics to the lab's methods, especially in "Computation-Driven Discovery". All in `_pages/about.md`.

@@ -114,7 +114,8 @@ this), 960 (text-and-figure split).
 ## Components
 
 **Header.** Site name in serif on the left, navigation on the right, theme toggle last. The
-current section has a 2px accent underline. Below 768px the links collapse behind a labelled
+navigation starts with "Home"; the site name links home too. The current section has a 2px
+accent underline. Below 768px the links collapse behind a labelled
 "Menu" button and open as a list under the header. The header scrolls with the page. A "Skip to
 content" link is the first focusable element.
 
